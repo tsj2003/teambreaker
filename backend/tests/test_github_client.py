@@ -7,7 +7,7 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from services.github_client import GithubSearchError, search_and_extract_files
+from services.github_client import GithubPullRequestError, GithubSearchError, create_pull_request, search_and_extract_files
 
 
 def test_search_and_extract_files_uses_mock_when_token_missing(monkeypatch):
@@ -54,3 +54,17 @@ def test_search_and_extract_files_raises_friendly_rate_limit_error(monkeypatch):
         assert False, "Expected GithubSearchError"
     except GithubSearchError as exc:
         assert "rate limit exceeded" in str(exc).lower()
+
+
+def test_create_pull_request_uses_mock_fallback(monkeypatch):
+    monkeypatch.setattr("services.github_client.USE_MOCKS", True)
+
+    pr_url = create_pull_request(
+        file_path="src/checkout.py",
+        new_content="print('new-checkout')\n",
+        flag_key="enable_new_checkout",
+        pr_summary="Removed the stale flag path. Kept the always-on path.",
+        confidence_score=95,
+    )
+
+    assert pr_url == "https://github.com/mock/repo/pull/1"
