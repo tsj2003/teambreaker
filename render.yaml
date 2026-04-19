@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: flagrot-api
+    env: python
+    plan: free
+    buildCommand: pip install -r backend/requirements-deploy.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: USE_MOCKS
+        value: "true"
+      - key: FLAG_PROVIDER
+        value: mock

@@ -58,6 +58,12 @@ Primary runtime files:
   Converts CrustData company signals plus stale-flag count into an execution-drag score and cleanup priority.
 - `bypass_ui.py`
   Streamlit control panel used as a decoupled demo layer.
+- `requirements.txt`
+  Root Streamlit dependency file for Streamlit Community Cloud deployment.
+- `backend/requirements-deploy.txt`
+  Backend deployment dependency set that excludes unavailable local-only packages.
+- `render.yaml`
+  Render blueprint for one-click FastAPI backend deployment.
 
 Legacy files still present:
 - `backend/server.py`
@@ -282,6 +288,7 @@ Current plan:
 2. Let the user drill into one company with a single click.
 3. Compute execution drag and annual engineering waste before showing stale flag cleanup.
 4. Preserve the existing localhost-safe automation loop and ROI output.
+5. Keep cloud deploy path deterministic: Streamlit Cloud (UI) + Render (API) via `FLAGROT_API_URL`.
 
 Current execution rules:
 - Update this file before finishing any meaningful implementation task.
@@ -291,3 +298,8 @@ Current execution rules:
 
 Current blocker state:
 - Main frontend is still absent, so demo work must continue through the backend and Streamlit bypass UI.
+
+Latest deployment readiness update:
+- Streamlit now reads `FLAGROT_API_URL` from `st.secrets` first, then environment, then localhost fallback.
+- Root `requirements.txt` added for Streamlit Cloud app detection.
+- Render deployment blueprint and backend deploy requirements added for live API hosting.

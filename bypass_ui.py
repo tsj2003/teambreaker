@@ -8,7 +8,11 @@ from typing import Optional
 import requests
 import streamlit as st
 
-API_BASE_URL = os.environ.get("FLAGROT_API_URL", "http://localhost:8000").rstrip("/")
+_secret_api_url = None
+if "FLAGROT_API_URL" in st.secrets:
+    _secret_api_url = st.secrets["FLAGROT_API_URL"]
+
+API_BASE_URL = (_secret_api_url or os.environ.get("FLAGROT_API_URL") or "http://localhost:8000").rstrip("/")
 
 st.set_page_config(page_title="FlagRot", layout="wide")
 st.markdown(
